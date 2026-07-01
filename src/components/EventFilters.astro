@@ -1,0 +1,26 @@
+---
+import { EVENT_FILTERS } from '../lib/events.js';
+
+const { activeFilter = 'all', query = '' } = Astro.props;
+---
+
+<div class="filter-list" aria-label="Фильтр событий">
+  {
+    EVENT_FILTERS.map((filter) => {
+      const params = new URLSearchParams();
+      if (filter.value !== 'all') params.set('filter', filter.value);
+      if (query) params.set('q', query);
+      const href = `/events/${params.toString() ? `?${params.toString()}` : ''}`;
+
+      return (
+        <a
+          class="filter-link"
+          href={href}
+          aria-current={activeFilter === filter.value ? 'page' : undefined}
+        >
+          {filter.label}
+        </a>
+      );
+    })
+  }
+</div>

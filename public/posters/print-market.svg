@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Print Market poster</title>
+  <desc id="desc">Editorial print market poster with paper sheets and red typography.</desc>
+  <rect width="900" height="1100" fill="#f4efe6"/>
+  <rect x="180" y="170" width="420" height="620" fill="#fff" stroke="#111" stroke-width="10" transform="rotate(-8 390 480)"/>
+  <rect x="295" y="245" width="420" height="620" fill="#fff" stroke="#111" stroke-width="10" transform="rotate(6 505 555)"/>
+  <rect x="145" y="765" width="610" height="92" fill="#e8352f"/>
+  <text x="85" y="150" fill="#111" font-family="Arial, sans-serif" font-size="82" font-weight="900">PRINT</text>
+  <text x="85" y="250" fill="#111" font-family="Arial, sans-serif" font-size="82" font-weight="900">MARKET</text>
+  <text x="174" y="832" fill="#fff" font-family="Arial, sans-serif" font-size="50" font-weight="800">11 JUL / WEEKEND</text>
+</svg>

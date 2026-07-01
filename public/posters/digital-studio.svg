@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Digital Studio poster</title>
+  <desc id="desc">Digital event poster with grid, cursor shape and colorful blocks.</desc>
+  <rect width="900" height="1100" fill="#f8f7f2"/>
+  <path d="M100 100h700v900H100z" fill="#d9f2ff" stroke="#111" stroke-width="12"/>
+  <path d="M100 280h700M100 460h700M100 640h700M100 820h700M275 100v900M450 100v900M625 100v900" stroke="#111" stroke-width="4"/>
+  <rect x="275" y="280" width="175" height="180" fill="#ffcf33"/>
+  <rect x="450" y="640" width="175" height="180" fill="#ff6f91"/>
+  <path d="M582 264l170 365-128-60-58 130-78-35 58-130-128-58z" fill="#111"/>
+  <text x="132" y="210" fill="#111" font-family="Arial, sans-serif" font-size="66" font-weight="800">DIGITAL</text>
+  <text x="132" y="930" fill="#111" font-family="Arial, sans-serif" font-size="66" font-weight="800">STUDIO</text>
+</svg>

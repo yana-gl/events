@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture Walk poster</title>
+  <desc id="desc">Architecture walk poster with facade lines.</desc>
+  <rect width="900" height="1100" fill="#ece7dc"/>
+  <path d="M150 950V180h600v770" fill="none" stroke="#222" stroke-width="18"/>
+  <path d="M250 950V300h120v650M530 950V300h120v650M150 520h600M150 710h600" fill="none" stroke="#222" stroke-width="12"/>
+  <text x="92" y="140" fill="#222" font-family="Arial, sans-serif" font-size="58" font-weight="900">ARCHITECTURE</text>
+  <text x="92" y="1010" fill="#222" font-family="Arial, sans-serif" font-size="58" font-weight="900">WALK</text>
+</svg>

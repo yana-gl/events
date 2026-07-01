@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventCard from '../components/EventCard.astro';
+import { filterUpcomingEvents } from '../lib/events.js';
+
+const events = await getCollection('events');
+const featuredEvents = filterUpcomingEvents(events).slice(0, 2);
+const heroEvent = featuredEvents[0];
+---
+
+<BaseLayout
+  title="Event App — городская афиша"
+  description="Постерная городская афиша с редакционной подачей."
+>
+  <section class="site-shell hero">
+    <div>
+      <p class="eyebrow">Культурный гид</p>
+      <h1>Городская афиша без лишнего шума</h1>
+      <p class="lead">
+        Быстрый Astro-сайт для событий: статичный HTML, понятная структура
+        контента и точечная интерактивность только там, где она действительно
+        нужна.
+      </p>
+      <a class="button" href="/events/">Открыть афишу</a>
+    </div>
+
+    {
+      heroEvent && (
+        <a class="hero-poster" href={`/events/${heroEvent.id}/`}>
+          <img src={heroEvent.data.image} alt={heroEvent.data.imageAlt} />
+        </a>
+      )
+    }
+  </section>
+
+  <section class="site-shell event-feed" aria-label="Ближайшие события">
+    {featuredEvents.map((event) => <EventCard event={event} />)}
+  </section>
+</BaseLayout>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Open Air Cinema poster</title>
+  <desc id="desc">Night cinema poster with moon, seats and blue background.</desc>
+  <rect width="900" height="1100" fill="#101820"/>
+  <circle cx="650" cy="260" r="150" fill="#fff0a3"/>
+  <rect x="95" y="690" width="710" height="22" fill="#f7f1df"/>
+  <rect x="150" y="745" width="120" height="170" fill="#3fb7ff"/>
+  <rect x="315" y="745" width="120" height="170" fill="#ff6b6b"/>
+  <rect x="480" y="745" width="120" height="170" fill="#f7f1df"/>
+  <rect x="645" y="745" width="120" height="170" fill="#7bd88f"/>
+  <text x="92" y="170" fill="#f7f1df" font-family="Arial, sans-serif" font-size="72" font-weight="800">OPEN AIR</text>
+  <text x="92" y="248" fill="#f7f1df" font-family="Arial, sans-serif" font-size="72" font-weight="800">CINEMA</text>
+  <text x="92" y="1010" fill="#f7f1df" font-family="Arial, sans-serif" font-size="44" font-weight="700">04 JUL / FREE</text>
+</svg>

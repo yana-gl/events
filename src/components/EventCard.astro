@@ -1,0 +1,33 @@
+---
+import {
+  formatEventDateBadge,
+  formatEventDateLine,
+  getEventHref,
+} from '../lib/events.js';
+
+const { event } = Astro.props;
+const badge = formatEventDateBadge(event.data.date);
+---
+
+<article class="event-card">
+  <div class="date-badge" aria-label={formatEventDateLine(event.data.date)}>
+    <strong>{badge.day}</strong>
+    <span>{badge.month}</span>
+  </div>
+
+  <div class="event-card-body">
+    <span class="event-type">{event.data.type}</span>
+    <h2>{event.data.title}</h2>
+    <p>{event.data.description}</p>
+    <div class="event-meta">
+      <span>{event.data.time}</span>
+      <span>{event.data.venue}</span>
+      <span>{event.data.price}</span>
+    </div>
+    <a class="button" href={getEventHref(event.id)}>Смотреть событие</a>
+  </div>
+
+  <a class="event-poster" href={getEventHref(event.id)} aria-label={`Открыть событие: ${event.data.title}`}>
+    <img src={event.data.image} alt={event.data.imageAlt} loading="lazy" />
+  </a>
+</article>

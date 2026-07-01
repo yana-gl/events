@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatEventDateLine } from '../../lib/events.js';
+
+export async function getStaticPaths() {
+  const events = await getCollection('events');
+
+  return events.map((event) => ({
+    params: { slug: event.id },
+    props: { event },
+  }));
+}
+
+const { event } = Astro.props;
+const { Content } = await render(event);
+---
+
+<BaseLayout title={`${event.data.title} — Event App`} description={event.data.description}>
+  <article class="site-shell event-detail">
+    <div class="event-detail-grid">
+      <div>
+        <p class="eyebrow">{event.data.type}</p>
+        <h1>{event.data.title}</h1>
+        <p class="lead">{event.data.description}</p>
+
+        <dl class="detail-meta">
+          <div>
+            <dt>Дата</dt>
+            <dd>{formatEventDateLine(event.data.date)}</dd>
+          </div>
+          <div>
+            <dt>Время</dt>
+            <dd>{event.data.time}</dd>
+          </div>
+          <div>
+            <dt>Место</dt>
+            <dd>{event.data.venue}</dd>
+          </div>
+          <div>
+            <dt>Цена</dt>
+            <dd>{event.data.price}</dd>
+          </div>
+        </dl>
+
+        <div class="content">
+          <Content />
+        </div>
+
+        {
+          event.data.links.length > 0 && (
+            <p>
+              <a class="button" href={event.data.links[0].href}>
+                {event.data.links[0].label}
+              </a>
+            </p>
+          )
+        }
+      </div>
+
+      <aside class="detail-poster">
+        <img src={event.data.image} alt={event.data.imageAlt} />
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

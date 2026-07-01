@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Noise Museum poster</title>
+  <desc id="desc">Abstract black, white, green and violet event poster.</desc>
+  <rect width="900" height="1100" fill="#f6f1e8"/>
+  <rect x="74" y="76" width="752" height="948" fill="#151515"/>
+  <path d="M110 740c110-320 220-320 330 0s220 320 330 0" fill="none" stroke="#b9ff43" stroke-width="42"/>
+  <path d="M110 520c110-250 220-250 330 0s220 250 330 0" fill="none" stroke="#e7ddff" stroke-width="18"/>
+  <circle cx="665" cy="260" r="118" fill="#ff5c35"/>
+  <text x="112" y="170" fill="#f6f1e8" font-family="Arial, sans-serif" font-size="74" font-weight="800">NOISE</text>
+  <text x="112" y="248" fill="#f6f1e8" font-family="Arial, sans-serif" font-size="74" font-weight="800">MUSEUM</text>
+  <text x="112" y="940" fill="#f6f1e8" font-family="Arial, sans-serif" font-size="44" font-weight="700">03 JUL / 20:00</text>
+</svg>

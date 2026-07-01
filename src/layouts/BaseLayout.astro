@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+
+const { title = 'Event App', description = 'Культурный гид и городская афиша.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-shell site-nav" aria-label="Основная навигация">
+        <a class="brand" href="/">Event App</a>
+        <div class="nav-links">
+          <a href="/events/">Афиша</a>
+          <a href="/events/?filter=free">Бесплатно</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

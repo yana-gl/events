@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
+import EventFilters from '../../components/EventFilters.astro';
+import { EVENT_FILTERS, filterUpcomingEvents } from '../../lib/events.js';
+
+const selectedFilter = Astro.url.searchParams.get('filter') ?? 'all';
+const activeFilter = EVENT_FILTERS.some((filter) => filter.value === selectedFilter)
+  ? selectedFilter
+  : 'all';
+const query = Astro.url.searchParams.get('q') ?? '';
+const events = await getCollection('events');
+const filteredEvents = filterUpcomingEvents(events, {
+  filter: activeFilter,
+  query,
+});
+---
+
+<BaseLayout title="Афиша — Event App" description="Ближайшие культурные события города.">
+  <section class="site-shell events-layout">
+    <aside class="events-sidebar">
+      <p class="eyebrow">Афиша</p>
+      <h1>Что происходит в городе</h1>
+      <p class="lead">
+        Выбирайте события по настроению: музыка, кино, лекции, маркеты и онлайн-встречи.
+      </p>
+
+      <EventFilters activeFilter={activeFilter} query={query} />
+
+      <form class="search-form" action="/events/" method="get">
+        {activeFilter !== 'all' && <input type="hidden" name="filter" value={activeFilter} />}
+        <input
+          type="search"
+          name="q"
+          value={query}
+          placeholder="Поиск по афише"
+          aria-label="Поиск по событиям"
+        />
+        <button class="search-button" type="submit">Найти</button>
+      </form>
+    </aside>
+
+    <div class="event-feed">
+      {
+        filteredEvents.length > 0 ? (
+          filteredEvents.map((event) => <EventCard event={event} />)
+        ) : (
+          <p class="empty-state">Под этот фильтр пока нет будущих событий.</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
